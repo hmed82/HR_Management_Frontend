@@ -7,5 +7,5 @@
  */
 export const env = {
   /** Base URL of the HR backend API used by the API layer. */
-  apiBaseUrl: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api',
+  apiBaseUrl: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000',
 } as const

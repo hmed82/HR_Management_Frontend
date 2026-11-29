@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Local reference docs, plans, decisions and impact reports (kept out of git)
+docs/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
