@@ -1,6 +1,7 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { Building2, MoreHorizontal, Pencil, Plus, Trash2, Users } from 'lucide-react'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -226,10 +227,16 @@ export function DepartmentsPage() {
                         </span>
                       </TableCell>
                       <TableCell>
-                        <Badge variant="outline">
-                          <Users className="h-3 w-3" aria-hidden="true" />
-                          {department.employeeCount ?? 0}
-                        </Badge>
+                        <Link
+                          to={`/employes?service=${department.id}`}
+                          className="inline-flex rounded-full underline-offset-2 hover:underline"
+                          aria-label={`Voir les employés du service ${department.name}`}
+                        >
+                          <Badge variant="outline">
+                            <Users className="h-3 w-3" aria-hidden="true" />
+                            {department.employeeCount ?? 0}
+                          </Badge>
+                        </Link>
                       </TableCell>
                       <TableCell className="whitespace-nowrap text-ink-secondary">
                         {formatDate(department.createdAt)}
@@ -271,12 +278,17 @@ export function DepartmentsPage() {
                   {department.description ? (
                     <p className="text-sm text-ink-secondary">{department.description}</p>
                   ) : null}
-                  <Badge variant="outline">
-                    <Users className="h-3 w-3" aria-hidden="true" />
-                    {department.employeeCount ?? 0} employé
-                    {(department.employeeCount ?? 0) > 1 ? 's' : ''}
-                  </Badge>
-                </li>
+                  <Link
+                    to={`/employes?service=${department.id}`}
+                    className="inline-flex w-fit rounded-full underline-offset-2 hover:underline"
+                    aria-label={`Voir les employés du service ${department.name}`}
+                  >
+                    <Badge variant="outline">
+                      <Users className="h-3 w-3" aria-hidden="true" />
+                      {department.employeeCount ?? 0} employé
+                      {(department.employeeCount ?? 0) > 1 ? 's' : ''}
+                    </Badge>
+                  </Link>                </li>
               ))}
             </ul>
           </>

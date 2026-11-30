@@ -14,18 +14,18 @@
   --color-primary-active: #3730a3;
   --color-primary-soft: #eef2ff;
 
-  /* Status */
-  --color-success: #16a34a;
+  /* Status — text tones are dark enough for AA on their soft background. */
+  --color-success: #15803d;
   --color-success-soft: #dcfce7;
-  --color-warning: #d97706;
+  --color-warning: #92400e;
   --color-warning-soft: #fef3c7;
-  --color-danger: #dc2626;
-  --color-danger-hover: #b91c1c;
+  --color-danger: #b91c1c;
+  --color-danger-hover: #991b1b;
   --color-danger-soft: #fee2e2;
 
   /* Neutrals */
   --color-ink: #111827;
-  --color-ink-secondary: #6b7280;
+  --color-ink-secondary: #5f6b7a;
   --color-ink-disabled: #9ca3af;
   --color-border: #e5e7eb;
   --color-border-strong: #d1d5db;

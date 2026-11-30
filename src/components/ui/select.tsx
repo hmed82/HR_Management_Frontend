@@ -16,7 +16,7 @@ export function SelectTrigger({
     <SelectPrimitive.Trigger
       className={cn(
         'flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-border-strong bg-surface px-3 text-sm text-ink shadow-card transition-colors',
-        'data-[placeholder]:text-ink-disabled',
+        'data-[placeholder]:text-ink-secondary',
         'hover:bg-muted/50 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15',
         'disabled:cursor-not-allowed disabled:bg-muted disabled:text-ink-disabled',
         'aria-[invalid=true]:border-danger',

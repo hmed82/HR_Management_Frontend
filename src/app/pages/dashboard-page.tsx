@@ -130,7 +130,12 @@ export function DashboardPage() {
                     <li key={employee.id} className="flex items-center gap-3 px-5 py-3">
                       <Avatar name={name} size="sm" />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium text-ink">{name}</p>
+                        <Link
+                          to={`/employes/${employee.id}`}
+                          className="block truncate text-sm font-medium text-ink underline-offset-2 hover:text-primary hover:underline"
+                        >
+                          {name}
+                        </Link>
                         <p className="truncate text-xs text-ink-secondary">
                           {employee.department?.name ?? 'Sans service'}
                         </p>
