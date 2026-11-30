@@ -51,7 +51,7 @@ export function SearchInput({
         value={draft}
         onChange={(event) => setDraft(event.target.value)}
         placeholder={placeholder}
-        className="h-10 w-full rounded-lg border border-border-strong bg-surface pr-9 pl-9 text-sm text-ink shadow-card placeholder:text-ink-disabled focus:border-primary focus:ring-2 focus:ring-primary/15 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+        className="h-10 w-full rounded-lg border border-border-strong bg-surface pr-9 pl-9 text-sm text-ink shadow-card placeholder:text-ink-secondary focus:border-primary focus:ring-2 focus:ring-primary/15 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
       />
       {draft ? (
         <button

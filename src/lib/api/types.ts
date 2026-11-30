@@ -140,7 +140,11 @@ export interface CreateDepartmentInput {
   description?: string
 }
 
-export type UpdateDepartmentInput = Partial<CreateDepartmentInput>
+export type UpdateDepartmentInput = {
+  name?: string
+  /** `null` clears the description (empty strings are stored verbatim). */
+  description?: string | null
+}
 
 export interface CreateEmployeeInput {
   firstName: string
@@ -152,7 +156,15 @@ export interface CreateEmployeeInput {
   isActive?: boolean
 }
 
-export type UpdateEmployeeInput = Partial<CreateEmployeeInput>
+export interface UpdateEmployeeInput {
+  firstName?: string
+  lastName?: string
+  email?: string | null
+  phone?: string | null
+  hireDate?: string | null
+  departmentId?: number
+  isActive?: boolean
+}
 
 export interface CreateTimeEntryInput {
   employeeId: number

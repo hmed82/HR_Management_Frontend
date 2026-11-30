@@ -7,6 +7,7 @@ import {
   LogOut,
   Menu,
   UserCircle,
+  Users,
   X,
 } from 'lucide-react'
 import { useState, type ComponentType } from 'react'
@@ -26,6 +27,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Tableau de bord', icon: LayoutDashboard, end: true },
+  { to: '/employes', label: 'Employés', icon: Users },
   { to: '/services', label: 'Services', icon: Building2 },
   { to: '/profil', label: 'Mon profil', icon: UserCircle },
 ]

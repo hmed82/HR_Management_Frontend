@@ -57,17 +57,18 @@ export function DepartmentFormDialog({
 
   const onSubmit = handleSubmit(async (values) => {
     setFormError(null)
-    const payload = {
-      name: values.name.trim(),
-      description: values.description.trim() || undefined,
-    }
+    const name = values.name.trim()
+    const description = values.description.trim()
 
     try {
       if (department) {
-        await update.mutateAsync({ id: department.id, input: payload })
+        await update.mutateAsync({
+          id: department.id,
+          input: { name, description: description || null },
+        })
         toast.success('Service mis à jour.')
       } else {
-        await create.mutateAsync(payload)
+        await create.mutateAsync({ name, description: description || undefined })
         toast.success('Service créé.')
       }
       onOpenChange(false)
