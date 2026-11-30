@@ -173,7 +173,13 @@ export interface CreateTimeEntryInput {
   clockOut?: string
 }
 
-export type UpdateTimeEntryInput = Partial<CreateTimeEntryInput>
+export type UpdateTimeEntryInput = {
+  employeeId?: number
+  date?: string
+  clockIn?: string
+  /** `null` clears the clock-out and makes the entry `INCOMPLETE`. */
+  clockOut?: string | null
+}
 
 export interface CreateUserInput {
   email: string

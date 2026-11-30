@@ -8,6 +8,7 @@ import { ForbiddenPage } from '@/app/pages/forbidden-page'
 import { LoginPage } from '@/app/pages/login-page'
 import { NotFoundPage } from '@/app/pages/not-found-page'
 import { ProfilePage } from '@/app/pages/profile-page'
+import { TimeEntriesPage } from '@/app/pages/time-entries-page'
 
 export function AppRouter() {
   return (
@@ -22,6 +23,7 @@ export function AppRouter() {
           <Route path="employes" element={<EmployeesPage />} />
           <Route path="employes/:id" element={<EmployeeDetailPage />} />
           <Route path="services" element={<DepartmentsPage />} />
+          <Route path="pointages" element={<TimeEntriesPage />} />
           <Route path="profil" element={<ProfilePage />} />
           <Route path="403" element={<ForbiddenPage />} />
         </Route>

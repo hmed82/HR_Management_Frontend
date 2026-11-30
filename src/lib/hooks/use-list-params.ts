@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react'
+import { useCallback, useMemo, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import type { SortBy, SortDirection } from '@/lib/api/types'
 
@@ -52,6 +52,7 @@ export function useListParams({
   extraKeys = [],
 }: ListParamsOptions): ListParamsState {
   const [searchParams, setSearchParams] = useSearchParams()
+  const pendingRef = useRef<URLSearchParams | null>(null)
 
   const page = parsePositiveInt(searchParams.get('page'), 1, 100_000)
   const limit = parsePositiveInt(searchParams.get('limit'), defaultLimit, 100)
@@ -68,14 +69,17 @@ export function useListParams({
 
   const update = useCallback(
     (mutate: (params: URLSearchParams) => void) => {
-      setSearchParams(
-        (previous) => {
-          const next = new URLSearchParams(previous)
-          mutate(next)
-          return next
-        },
-        { replace: true },
-      )
+      // Two filters can change in the same tick (e.g. a date range). React
+      // Router navigations do not queue like state updates, so merge onto the
+      // last pending params instead of the stale location.
+      const base = pendingRef.current ?? new URLSearchParams(window.location.search)
+      const next = new URLSearchParams(base)
+      mutate(next)
+      pendingRef.current = next
+      setSearchParams(next, { replace: true })
+      window.setTimeout(() => {
+        pendingRef.current = null
+      }, 0)
     },
     [setSearchParams],
   )
