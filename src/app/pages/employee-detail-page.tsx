@@ -8,9 +8,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { PageHeader } from '@/components/ui/page-header'
 import { Skeleton } from '@/components/ui/skeleton'
 import { EmptyState, ErrorState } from '@/components/ui/states'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { DeleteEmployeeDialog } from '@/features/employees/delete-employee-dialog'
 import { EmployeeFormDialog } from '@/features/employees/employee-form-dialog'
 import { useEmployee } from '@/features/employees/hooks'
+import { EmployeeTimeEntries } from '@/features/time-entries/employee-time-entries'
 import { ApiError } from '@/lib/api/errors'
 import { useCurrentUser } from '@/lib/auth/session'
 import { formatDate, formatDateTime, fullName } from '@/lib/format'
@@ -146,7 +148,14 @@ export function EmployeeDetailPage() {
         </CardContent>
       </Card>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <Tabs defaultValue="profil">
+        <TabsList aria-label="Sections de la fiche employé">
+          <TabsTrigger value="profil">Profil</TabsTrigger>
+          <TabsTrigger value="pointages">Pointages</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="profil" className="pt-4">
+          <div className="grid gap-4 lg:grid-cols-3">
         <Card>
           <CardHeader>
             <CardTitle>Coordonnées</CardTitle>
@@ -221,7 +230,13 @@ export function EmployeeDetailPage() {
             </div>
           </CardContent>
         </Card>
-      </div>
+          </div>
+        </TabsContent>
+
+        <TabsContent value="pointages" className="pt-4">
+          <EmployeeTimeEntries employeeId={person.id} isAdmin={isAdmin} />
+        </TabsContent>
+      </Tabs>
 
       <EmployeeFormDialog open={editOpen} onOpenChange={setEditOpen} employee={person} />
       <DeleteEmployeeDialog

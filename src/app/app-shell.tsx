@@ -3,6 +3,7 @@ import * as Dialog from '@radix-ui/react-dialog'
 import {
   Building2,
   ChevronDown,
+  Clock3,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -29,6 +30,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Tableau de bord', icon: LayoutDashboard, end: true },
   { to: '/employes', label: 'Employés', icon: Users },
   { to: '/services', label: 'Services', icon: Building2 },
+  { to: '/pointages', label: 'Pointages', icon: Clock3 },
   { to: '/profil', label: 'Mon profil', icon: UserCircle },
 ]
 
