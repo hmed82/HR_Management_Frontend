@@ -20,6 +20,12 @@
     "strict": true,
     "noUncheckedIndexedAccess": true,
 
+    /* Import alias */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+
     /* Linting */
     "noUnusedLocals": true,
     "noUnusedParameters": true,
