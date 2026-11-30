@@ -1,6 +1,7 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import * as Dialog from '@radix-ui/react-dialog'
 import {
+  Building2,
   ChevronDown,
   LayoutDashboard,
   LogOut,
@@ -25,6 +26,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Tableau de bord', icon: LayoutDashboard, end: true },
+  { to: '/services', label: 'Services', icon: Building2 },
   { to: '/profil', label: 'Mon profil', icon: UserCircle },
 ]
 
@@ -135,7 +137,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
       <div className="flex-1">
         <NavList onNavigate={onNavigate} />
       </div>
-      <p className="px-2 text-xs text-ink-disabled">Usage interne</p>
+      <p className="px-2 text-xs text-ink-secondary">Usage interne</p>
     </div>
   )
 }
