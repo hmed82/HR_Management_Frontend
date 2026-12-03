@@ -30,3 +30,7 @@ docs/
 *.njsproj
 *.sln
 *.sw?
+.vercel
+.env*
+!.env.example
+!e2e/.env.example
