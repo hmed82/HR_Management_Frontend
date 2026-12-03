@@ -6,6 +6,7 @@ import type { UpdateUserInput, User } from '@/lib/api/types'
 import {
   clearSession,
   getSession,
+  isExpired,
   setSession,
   updateSessionUser,
   useSession,
@@ -19,7 +20,9 @@ export function useSessionBootstrap(): void {
   const { data } = useQuery({
     queryKey: queryKeys.auth.me,
     queryFn: ({ signal }) => authApi.me(signal),
-    enabled: session !== null,
+    // An expired token is treated as signed out; skip the call so it does not
+    // clear the session before the guard can show the expired notice.
+    enabled: session !== null && !isExpired(session),
     staleTime: 60_000,
   })
 
