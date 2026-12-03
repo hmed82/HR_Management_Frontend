@@ -62,6 +62,26 @@ Les comptes créés par les tests sont supprimés en fin de parcours. Si Chromiu
 n’est pas au chemin standard de Playwright, pointez-le avec
 `PLAYWRIGHT_CHROMIUM_PATH`.
 
+## Déploiement
+
+Architecture gratuite recommandée : **Vercel** (ce dépôt), **Render** (API
+NestJS, blueprint `render.yaml` du dépôt backend), **Neon** (Postgres géré).
+
+1. Créez la base Neon et copiez l’URL *poolée* (`…neon.tech/…?sslmode=require`).
+2. Depuis le dépôt backend : `DATABASE_URL=… DB_TYPE=postgres DB_SSL=true
+   npm run db:push` puis `npm run seed` (une seule fois, schéma + admin).
+3. Déployez l’API sur Render via le blueprint, en renseignant `DATABASE_URL`
+   et `CORS_ORIGIN=https://<votre-domaine-vercel>`.
+4. Importez ce dépôt sur Vercel (framework Vite détecté automatiquement) et
+   définissez la variable `VITE_API_BASE_URL=https://<service>.onrender.com`.
+5. Redéployez si la variable a été ajoutée après le premier build.
+
+`vercel.json` redirige toutes les routes vers `index.html` pour que les liens
+profonds (`/employes/12`, rafraîchissement de page) fonctionnent ; les
+fichiers `assets/` restent servis en priorité. Le plan gratuit de Render
+endort l’API après ~15 minutes d’inactivité : la première requête peut
+prendre 30 à 60 secondes.
+
 ## Organisation
 
 - `src/lib/api` — client HTTP typé, endpoints, erreurs normalisées, types.
