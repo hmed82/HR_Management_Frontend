@@ -1,16 +1,38 @@
+import { lazy } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { AdminRoute, ProtectedLayout } from '@/app/route-guards'
-import { DashboardPage } from '@/app/pages/dashboard-page'
-import { DepartmentsPage } from '@/app/pages/departments-page'
-import { EmployeeDetailPage } from '@/app/pages/employee-detail-page'
-import { EmployeesPage } from '@/app/pages/employees-page'
 import { ForbiddenPage } from '@/app/pages/forbidden-page'
-import { ImportPage } from '@/app/pages/import-page'
 import { LoginPage } from '@/app/pages/login-page'
 import { NotFoundPage } from '@/app/pages/not-found-page'
-import { ProfilePage } from '@/app/pages/profile-page'
-import { TimeEntriesPage } from '@/app/pages/time-entries-page'
-import { UsersPage } from '@/app/pages/users-page'
+
+// Public and trivial pages stay in the initial bundle; every screen with
+// data-loading UI is split so the login page stays small.
+const DashboardPage = lazy(() =>
+  import('@/app/pages/dashboard-page').then((module) => ({ default: module.DashboardPage })),
+)
+const DepartmentsPage = lazy(() =>
+  import('@/app/pages/departments-page').then((module) => ({ default: module.DepartmentsPage })),
+)
+const EmployeeDetailPage = lazy(() =>
+  import('@/app/pages/employee-detail-page').then((module) => ({
+    default: module.EmployeeDetailPage,
+  })),
+)
+const EmployeesPage = lazy(() =>
+  import('@/app/pages/employees-page').then((module) => ({ default: module.EmployeesPage })),
+)
+const ImportPage = lazy(() =>
+  import('@/app/pages/import-page').then((module) => ({ default: module.ImportPage })),
+)
+const ProfilePage = lazy(() =>
+  import('@/app/pages/profile-page').then((module) => ({ default: module.ProfilePage })),
+)
+const TimeEntriesPage = lazy(() =>
+  import('@/app/pages/time-entries-page').then((module) => ({ default: module.TimeEntriesPage })),
+)
+const UsersPage = lazy(() =>
+  import('@/app/pages/users-page').then((module) => ({ default: module.UsersPage })),
+)
 
 export function AppRouter() {
   return (

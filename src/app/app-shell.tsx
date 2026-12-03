@@ -12,10 +12,11 @@ import {
   Users,
   X,
 } from 'lucide-react'
-import { useState, type ComponentType } from 'react'
+import { Suspense, useEffect, useRef, useState, type ComponentType } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Avatar } from '@/components/ui/avatar'
 import { RoleBadge } from '@/components/ui/badge'
+import { PageFallback } from '@/components/ui/page-fallback'
 import { cn } from '@/lib/cn'
 import { useCurrentUser } from '@/lib/auth/session'
 import { useLogout } from '@/features/auth/hooks'
@@ -194,9 +195,27 @@ function currentSectionTitle(pathname: string): string {
 
 export function AppShell() {
   const location = useLocation()
+  const previousPath = useRef(location.pathname)
+
+  useEffect(() => {
+    document.title = `${currentSectionTitle(location.pathname)} — GRH`
+    if (previousPath.current === location.pathname) return
+    previousPath.current = location.pathname
+    // Move focus to the new page and reset the scroll position, as a full
+    // navigation would. Screen readers announce the main landmark.
+    document.getElementById('contenu')?.focus({ preventScroll: true })
+    window.scrollTo({ top: 0 })
+  }, [location.pathname])
 
   return (
     <div className="min-h-screen bg-canvas">
+      <a
+        href="#contenu"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary focus:shadow-pop focus:outline-2 focus:outline-primary"
+      >
+        Aller au contenu
+      </a>
+
       <aside className="fixed inset-y-0 left-0 hidden w-60 border-r border-border bg-surface lg:block">
         <SidebarBody />
       </aside>
@@ -210,8 +229,15 @@ export function AppShell() {
           <UserMenu />
         </header>
 
-        <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <Outlet />
+        <main
+          id="contenu"
+          tabIndex={-1}
+          aria-label="Contenu principal"
+          className="mx-auto w-full max-w-7xl px-4 py-6 outline-none sm:px-6 lg:px-8"
+        >
+          <Suspense fallback={<PageFallback />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </div>
