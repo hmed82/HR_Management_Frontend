@@ -1,6 +1,11 @@
+import { useEffect } from 'react'
 import { ButtonLink } from '@/components/ui/button-link'
 
 export function NotFoundPage() {
+  useEffect(() => {
+    document.title = 'Page introuvable — GRH'
+  }, [])
+
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-canvas px-6 text-center">
       <p className="text-sm font-semibold text-primary">404</p>

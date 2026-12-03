@@ -39,6 +39,10 @@ export function LoginPage() {
     defaultValues: { email: '', password: '' },
   })
 
+  useEffect(() => {
+    document.title = 'Connexion — GRH'
+  }, [])
+
   // Countdown for a 429. The state update happens inside the timer callback,
   // not synchronously in the effect body.
   useEffect(() => {

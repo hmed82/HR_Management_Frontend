@@ -187,6 +187,7 @@ function MobileNavigation() {
 }
 
 function currentSectionTitle(pathname: string): string {
+  if (pathname === '/403') return 'Accès refusé'
   const match = NAV_ITEMS.find((item) =>
     item.end ? pathname === item.to : pathname.startsWith(item.to),
   )
@@ -198,7 +199,9 @@ export function AppShell() {
   const previousPath = useRef(location.pathname)
 
   useEffect(() => {
-    document.title = `${currentSectionTitle(location.pathname)} — GRH`
+    const section = currentSectionTitle(location.pathname)
+    document.title =
+      section === 'GRH' ? 'GRH — Gestion des ressources humaines' : `${section} — GRH`
     if (previousPath.current === location.pathname) return
     previousPath.current = location.pathname
     // Move focus to the new page and reset the scroll position, as a full
