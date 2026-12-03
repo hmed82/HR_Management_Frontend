@@ -97,7 +97,7 @@ function UserMenu() {
             user.role === 'admin' ? 'Administrateur' : 'Utilisateur'
           } — menu du compte`}
         >
-          <Avatar name={user.email} size="sm" />
+          <Avatar name={user.email} size="sm" decorative />
           <span className="hidden min-w-0 sm:block">
             <span className="block truncate text-sm font-medium text-ink">{user.email}</span>
             <span className="block text-xs text-ink-secondary">
