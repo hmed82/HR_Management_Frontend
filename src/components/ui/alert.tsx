@@ -1,4 +1,4 @@
-import { AlertCircle, CheckCircle2, Info } from 'lucide-react'
+import { AlertCircle, AlertTriangle, CheckCircle2, Info } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
@@ -14,6 +14,10 @@ const VARIANTS = {
   info: {
     box: 'border-primary/25 bg-primary-soft/60 text-primary',
     icon: Info,
+  },
+  warning: {
+    box: 'border-warning/30 bg-warning-soft/60 text-warning',
+    icon: AlertTriangle,
   },
 } as const
 

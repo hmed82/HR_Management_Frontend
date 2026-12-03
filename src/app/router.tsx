@@ -1,10 +1,11 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import { ProtectedLayout } from '@/app/route-guards'
+import { AdminRoute, ProtectedLayout } from '@/app/route-guards'
 import { DashboardPage } from '@/app/pages/dashboard-page'
 import { DepartmentsPage } from '@/app/pages/departments-page'
 import { EmployeeDetailPage } from '@/app/pages/employee-detail-page'
 import { EmployeesPage } from '@/app/pages/employees-page'
 import { ForbiddenPage } from '@/app/pages/forbidden-page'
+import { ImportPage } from '@/app/pages/import-page'
 import { LoginPage } from '@/app/pages/login-page'
 import { NotFoundPage } from '@/app/pages/not-found-page'
 import { ProfilePage } from '@/app/pages/profile-page'
@@ -24,6 +25,9 @@ export function AppRouter() {
           <Route path="employes/:id" element={<EmployeeDetailPage />} />
           <Route path="services" element={<DepartmentsPage />} />
           <Route path="pointages" element={<TimeEntriesPage />} />
+          <Route element={<AdminRoute />}>
+            <Route path="pointages/import" element={<ImportPage />} />
+          </Route>
           <Route path="profil" element={<ProfilePage />} />
           <Route path="403" element={<ForbiddenPage />} />
         </Route>

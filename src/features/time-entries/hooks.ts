@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { timeEntriesApi } from '@/lib/api/endpoints'
 import type {
   CreateTimeEntryInput,
+  ImportResult,
   ListQuery,
   Paginated,
   TimeEntry,
@@ -21,6 +22,7 @@ function useInvalidateTimeEntries() {
   const queryClient = useQueryClient()
   return () => {
     void queryClient.invalidateQueries({ queryKey: queryKeys.timeEntries.root })
+    void queryClient.invalidateQueries({ queryKey: queryKeys.timeEntries.stats })
   }
 }
 
@@ -58,6 +60,18 @@ export function useBulkDeleteTimeEntries() {
   const invalidate = useInvalidateTimeEntries()
   return useMutation({
     mutationFn: (ids: number[]) => timeEntriesApi.bulkRemove(ids),
+    onSuccess: invalidate,
+  })
+}
+
+/**
+ * Bulk import from Excel. The server is all-or-nothing, so a successful
+ * mutation invalidates every list and the stats overview.
+ */
+export function useImportTimeEntries() {
+  const invalidate = useInvalidateTimeEntries()
+  return useMutation<ImportResult, unknown, File>({
+    mutationFn: (file: File) => timeEntriesApi.importExcel(file),
     onSuccess: invalidate,
   })
 }
