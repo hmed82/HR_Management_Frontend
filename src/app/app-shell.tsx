@@ -89,24 +89,32 @@ function UserMenu() {
 
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger asChild>
-        <button
-          type="button"
-          className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-muted"
-          aria-label={`${user.email} ${
-            user.role === 'admin' ? 'Administrateur' : 'Utilisateur'
-          } — menu du compte`}
-        >
-          <Avatar name={user.email} size="sm" decorative />
-          <span className="hidden min-w-0 sm:block">
-            <span className="block truncate text-sm font-medium text-ink">{user.email}</span>
-            <span className="block text-xs text-ink-secondary">
-              {user.role === 'admin' ? 'Administrateur' : 'Utilisateur'}
+      <div className="relative">
+        {/* The avatar sits outside the trigger so it never counts as visible
+            text of the control (axe label-content-name-mismatch). */}
+        <Avatar
+          name={user.email}
+          size="sm"
+          className="pointer-events-none absolute top-1/2 left-2 -translate-y-1/2"
+        />
+        <DropdownMenu.Trigger asChild>
+          <button
+            type="button"
+            className="flex items-center gap-2 rounded-lg py-1.5 pr-2 pl-12 text-left transition-colors hover:bg-muted"
+            aria-label={`${user.email} ${
+              user.role === 'admin' ? 'Administrateur' : 'Utilisateur'
+            } — menu du compte`}
+          >
+            <span className="hidden min-w-0 sm:block">
+              <span className="block truncate text-sm font-medium text-ink">{user.email}</span>
+              <span className="block text-xs text-ink-secondary">
+                {user.role === 'admin' ? 'Administrateur' : 'Utilisateur'}
+              </span>
             </span>
-          </span>
-          <ChevronDown className="h-4 w-4 text-ink-secondary" aria-hidden="true" />
-        </button>
-      </DropdownMenu.Trigger>
+            <ChevronDown className="h-4 w-4 text-ink-secondary" aria-hidden="true" />
+          </button>
+        </DropdownMenu.Trigger>
+      </div>
       <DropdownMenu.Portal>
         <DropdownMenu.Content
           align="end"

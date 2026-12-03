@@ -70,11 +70,4 @@
       scroll-behavior: auto !important;
     }
   }
-
-  /* Initials drawn as generated content stay out of the element's text, so
-     they never leak into the visible text of an interactive control whose
-     accessible name comes from aria-label (axe label-content-name-mismatch). */
-  .avatar-initials::before {
-    content: attr(data-initials);
-  }
 }

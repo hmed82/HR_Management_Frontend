@@ -26,30 +26,21 @@ interface AvatarProps {
   name: string
   size?: keyof typeof SIZES
   className?: string
-  /**
-   * Draw the initials with CSS generated content instead of a text node.
-   * Use inside interactive controls whose accessible name is set via
-   * `aria-label`, so the initials never count as visible text.
-   */
-  decorative?: boolean
 }
 
 /** Initials avatar with a stable color derived from the name. */
-export function Avatar({ name, size = 'md', className, decorative = false }: AvatarProps) {
-  const text = initials(name)
+export function Avatar({ name, size = 'md', className }: AvatarProps) {
   return (
     <span
       className={cn(
         'inline-flex shrink-0 items-center justify-center rounded-full font-semibold select-none',
         SIZES[size],
         colorFor(name),
-        decorative && 'avatar-initials',
         className,
       )}
       aria-hidden="true"
-      {...(decorative ? { 'data-initials': text } : {})}
     >
-      {decorative ? null : text}
+      {initials(name)}
     </span>
   )
 }
