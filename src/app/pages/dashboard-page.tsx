@@ -75,8 +75,9 @@ function StatCard({
     </Card>
   )
   return to ? (
-    <Link to={to} className="block rounded-card" aria-label={`${label} — voir le détail`}>
+    <Link to={to} className="block rounded-card">
       {body}
+      <span className="sr-only"> — voir le détail</span>
     </Link>
   ) : (
     body

@@ -233,12 +233,14 @@ export function DepartmentsPage() {
                         <Link
                           to={`/employes?service=${department.id}`}
                           className="inline-flex rounded-full underline-offset-2 hover:underline"
-                          aria-label={`Voir les employés du service ${department.name}`}
                         >
                           <Badge variant="outline">
                             <Users className="h-3 w-3" aria-hidden="true" />
                             {department.employeeCount ?? 0}
                           </Badge>
+                          <span className="sr-only">
+                            — voir les employés du service {department.name}
+                          </span>
                         </Link>
                       </TableCell>
                       <TableCell className="whitespace-nowrap text-ink-secondary">
@@ -284,13 +286,15 @@ export function DepartmentsPage() {
                   <Link
                     to={`/employes?service=${department.id}`}
                     className="inline-flex w-fit rounded-full underline-offset-2 hover:underline"
-                    aria-label={`Voir les employés du service ${department.name}`}
                   >
                     <Badge variant="outline">
                       <Users className="h-3 w-3" aria-hidden="true" />
                       {department.employeeCount ?? 0} employé
                       {(department.employeeCount ?? 0) > 1 ? 's' : ''}
                     </Badge>
+                    <span className="sr-only">
+                      — voir les employés du service {department.name}
+                    </span>
                   </Link>                </li>
               ))}
             </ul>
