@@ -1,9 +1,10 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
-import { Clock3, MoreHorizontal, Pencil, Plus, Trash2, X } from 'lucide-react'
+import { Clock3, FileSpreadsheet, MoreHorizontal, Pencil, Plus, Trash2, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { StatusBadge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { ButtonLink } from '@/components/ui/button-link'
 import { Card } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
 import { PageHeader } from '@/components/ui/page-header'
@@ -207,10 +208,16 @@ export function TimeEntriesPage() {
         description="Arrivées, départs et anomalies, par employé et par période."
         actions={
           isAdmin ? (
-            <Button onClick={openCreate}>
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              Nouveau pointage
-            </Button>
+            <>
+              <ButtonLink variant="outline" to="/pointages/import">
+                <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />
+                Importer un fichier
+              </ButtonLink>
+              <Button onClick={openCreate}>
+                <Plus className="h-4 w-4" aria-hidden="true" />
+                Nouveau pointage
+              </Button>
+            </>
           ) : undefined
         }
       />

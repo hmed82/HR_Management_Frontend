@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { AppShell } from '@/app/app-shell'
 import { SESSION_EXPIRED_EVENT, isExpired, useSession } from '@/lib/auth/session'
@@ -31,6 +31,17 @@ export function ProtectedLayout() {
   }
 
   return <AppShell />
+}
+
+/**
+ * Restricts a route to `admin`. The server enforces the same rule (403); this
+ * guard keeps a `user` from landing on a screen that can only fail.
+ */
+export function AdminRoute() {
+  const session = useSession()
+  if (!session) return null
+  if (session.user.role !== 'admin') return <Navigate to="/403" replace />
+  return <Outlet />
 }
 
 
