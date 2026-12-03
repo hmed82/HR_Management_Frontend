@@ -10,6 +10,7 @@ import { LoginPage } from '@/app/pages/login-page'
 import { NotFoundPage } from '@/app/pages/not-found-page'
 import { ProfilePage } from '@/app/pages/profile-page'
 import { TimeEntriesPage } from '@/app/pages/time-entries-page'
+import { UsersPage } from '@/app/pages/users-page'
 
 export function AppRouter() {
   return (
@@ -27,6 +28,7 @@ export function AppRouter() {
           <Route path="pointages" element={<TimeEntriesPage />} />
           <Route element={<AdminRoute />}>
             <Route path="pointages/import" element={<ImportPage />} />
+            <Route path="utilisateurs" element={<UsersPage />} />
           </Route>
           <Route path="profil" element={<ProfilePage />} />
           <Route path="403" element={<ForbiddenPage />} />
