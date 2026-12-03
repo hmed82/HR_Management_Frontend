@@ -108,8 +108,10 @@ export function ImportPage() {
   const acceptFile = (candidate: File | null | undefined) => {
     setFileError(null)
     if (!candidate) return
-    if (!/\.(xlsx|xls)$/i.test(candidate.name)) {
-      setFileError('Format non pris en charge. Utilisez un fichier .xlsx ou .xls.')
+    if (!/\.xlsx$/i.test(candidate.name)) {
+      setFileError(
+        'Format non pris en charge. Utilisez un fichier .xlsx (les anciens fichiers .xls ne sont pas lisibles).',
+      )
       return
     }
     if (candidate.size > MAX_FILE_SIZE) {
@@ -215,7 +217,7 @@ export function ImportPage() {
                     <strong className="text-ink">Clock In</strong> requis,{' '}
                     <strong className="text-ink">Clock Out</strong> facultatif.
                   </li>
-                  <li>Un seul pointage par employé et par jour ; 10 000 lignes maximum.</li>
+                  <li>Un seul pointage par employé et par jour ; 10 000 lignes maximum. Les fichiers .xls (ancien format binaire) doivent être enregistrés en .xlsx.</li>
                 </ul>
               </div>
             </div>
@@ -276,12 +278,12 @@ export function ImportPage() {
                 <input
                   ref={inputRef}
                   type="file"
-                  accept=".xlsx,.xls"
+                  accept=".xlsx"
                   className="sr-only"
                   onChange={(event) => acceptFile(event.target.files?.[0])}
                 />
               </label>
-              <p className="mt-3 text-xs text-ink-secondary">.xlsx ou .xls · 10 Mo maximum</p>
+              <p className="mt-3 text-xs text-ink-secondary">.xlsx uniquement · 10 Mo maximum</p>
             </div>
 
             {fileError ? (
