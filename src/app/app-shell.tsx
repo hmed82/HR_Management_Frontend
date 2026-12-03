@@ -8,6 +8,7 @@ import {
   LogOut,
   Menu,
   UserCircle,
+  UserCog,
   Users,
   X,
 } from 'lucide-react'
@@ -24,6 +25,8 @@ interface NavItem {
   label: string
   icon: ComponentType<{ className?: string }>
   end?: boolean
+  /** Hidden for the read-only `user` role. */
+  adminOnly?: boolean
 }
 
 const NAV_ITEMS: NavItem[] = [
@@ -31,6 +34,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/employes', label: 'Employés', icon: Users },
   { to: '/services', label: 'Services', icon: Building2 },
   { to: '/pointages', label: 'Pointages', icon: Clock3 },
+  { to: '/utilisateurs', label: 'Utilisateurs', icon: UserCog, adminOnly: true },
   { to: '/profil', label: 'Mon profil', icon: UserCircle },
 ]
 
@@ -58,9 +62,10 @@ function Brand() {
 }
 
 function NavList({ onNavigate }: { onNavigate?: () => void }) {
+  const user = useCurrentUser()
   return (
     <nav aria-label="Navigation principale" className="space-y-1">
-      {NAV_ITEMS.map((item) => (
+      {NAV_ITEMS.filter((item) => !item.adminOnly || user?.role === 'admin').map((item) => (
         <NavLink
           key={item.to}
           to={item.to}
