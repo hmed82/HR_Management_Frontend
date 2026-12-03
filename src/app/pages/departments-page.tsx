@@ -33,6 +33,7 @@ import { useDepartments } from '@/features/departments/hooks'
 import type { Department, ListQuery } from '@/lib/api/types'
 import { useCurrentUser } from '@/lib/auth/session'
 import { formatDate } from '@/lib/format'
+import { useCreateParam } from '@/lib/hooks/use-create-param'
 import { useListParams } from '@/lib/hooks/use-list-params'
 
 const LIMITS = [10, 20, 50] as const
@@ -104,6 +105,8 @@ export function DepartmentsPage() {
     setEditing(null)
     setFormOpen(true)
   }
+
+  useCreateParam(openCreate, isAdmin)
 
   const openEdit = (department: Department) => {
     setEditing(department)

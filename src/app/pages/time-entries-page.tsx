@@ -43,6 +43,7 @@ import {
   formatTime,
   fullName,
 } from '@/lib/format'
+import { useCreateParam } from '@/lib/hooks/use-create-param'
 import { useListParams } from '@/lib/hooks/use-list-params'
 
 const LIMITS = [20, 50, 100, 200] as const
@@ -200,6 +201,8 @@ export function TimeEntriesPage() {
     setEditing(entry)
     setFormOpen(true)
   }
+
+  useCreateParam(openCreate, isAdmin)
 
   return (
     <div className="space-y-6 pb-20">

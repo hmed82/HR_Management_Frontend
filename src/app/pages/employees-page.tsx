@@ -35,6 +35,7 @@ import { useEmployees } from '@/features/employees/hooks'
 import type { Employee, ListQuery } from '@/lib/api/types'
 import { useCurrentUser } from '@/lib/auth/session'
 import { formatDate, fullName } from '@/lib/format'
+import { useCreateParam } from '@/lib/hooks/use-create-param'
 import { useListParams } from '@/lib/hooks/use-list-params'
 
 const LIMITS = [10, 20, 50, 100] as const
@@ -136,6 +137,8 @@ export function EmployeesPage() {
     setEditing(employee)
     setFormOpen(true)
   }
+
+  useCreateParam(openCreate, isAdmin)
 
   return (
     <div className="space-y-6">
