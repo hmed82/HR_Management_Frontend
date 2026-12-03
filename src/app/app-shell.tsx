@@ -106,7 +106,7 @@ function UserMenu() {
             } — menu du compte`}
           >
             <span className="hidden min-w-0 sm:block">
-              <span className="block truncate text-sm font-medium text-ink">{user.email}</span>
+              <span className="block truncate text-sm font-medium text-ink">{user.email}</span>{' '}
               <span className="block text-xs text-ink-secondary">
                 {user.role === 'admin' ? 'Administrateur' : 'Utilisateur'}
               </span>
