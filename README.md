@@ -19,8 +19,11 @@ npm install
 Créez `.env.local` à la racine avec l’URL de l’API :
 
 ```bash
-VITE_API_BASE_URL=http://localhost:3002
+VITE_API_BASE_URL=http://localhost:3000
 ```
+
+Adaptez le port si votre API tourne ailleurs (par exemple `3002` quand `3000`
+est déjà pris par une autre application).
 
 Puis lancez le serveur de développement (port `3001`) :
 
@@ -64,16 +67,37 @@ n’est pas au chemin standard de Playwright, pointez-le avec
 
 ## Déploiement
 
-Architecture gratuite recommandée : **Vercel** (ce dépôt), **Render** (API
-NestJS, blueprint `render.yaml` du dépôt backend), **Neon** (Postgres géré).
+Architecture gratuite : **Vercel** (ce dépôt), **Render** (API NestJS,
+blueprint `render.yaml` du dépôt backend), **Neon** (Postgres géré).
+
+### Environnements en ligne
+
+| Service | URL |
+| --- | --- |
+| Frontend (canonique) | https://grh-rh.vercel.app |
+| Frontend (alias) | https://hr-frontend-neon.vercel.app |
+| API | https://hr-management-api-jkds.onrender.com |
+
+- Vercel n’a besoin que d’une variable : `VITE_API_BASE_URL` (une seule entrée,
+  ciblant production + preview + development). C’est une application statique :
+  aucune variable base de données ou secret backend ne doit y être ajoutée.
+- Le projet Vercel est lié au dépôt GitHub `hmed82/HR_Management_Frontend` :
+  chaque push sur `main` déclenche un déploiement de production.
+- Render exécute `npm run migration:run` avant `npm run start:prod`. Les
+  variables (`DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN`, …) vivent uniquement
+  côté Render.
+- `CORS_ORIGIN` accepte une liste séparée par des virgules ; elle contient les
+  deux domaines frontend ci-dessus.
+
+### Mise en place initiale
 
 1. Créez la base Neon et copiez l’URL *poolée* (`…neon.tech/…?sslmode=require`).
 2. Depuis le dépôt backend : `DATABASE_URL=… DB_TYPE=postgres DB_SSL=true
-   npm run db:push` puis `npm run seed` (une seule fois, schéma + admin).
+   npm run migration:run` puis `npm run seed` (une seule fois, schéma + admin).
 3. Déployez l’API sur Render via le blueprint, en renseignant `DATABASE_URL`
-   et `CORS_ORIGIN=https://<votre-domaine-vercel>`.
+   et `CORS_ORIGIN`.
 4. Importez ce dépôt sur Vercel (framework Vite détecté automatiquement) et
-   définissez la variable `VITE_API_BASE_URL=https://<service>.onrender.com`.
+   définissez `VITE_API_BASE_URL=https://<service>.onrender.com`.
 5. Redéployez si la variable a été ajoutée après le premier build.
 
 `vercel.json` redirige toutes les routes vers `index.html` pour que les liens
